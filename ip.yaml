@@ -1,0 +1,62 @@
+name: pit
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: pit-xirang-bsv
+  display_name: Intel 8254 Programmable Interval Timer
+  summary: Intel 8254 PIT with Mode 0/2/3 programmable channels, counter latch, IRQ0, and optional PC speaker gate.
+  category: timer
+  subcategories:
+  - pit
+  - i8254
+  ip_family: pit
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  channels:
+    type: int
+    default: 3
+    range:
+    - 3
+    - 4
+    desc: Number of PIT 8254 counter channels
+features:
+  speaker:
+    type: bool
+    default: true
+    desc: Enable PC speaker gate and spkr output from channel 2
+test:
+  extra:
+  - channels: 4
+    speaker: true
+  - channels: 3
+    speaker: false
+emit:
+- kind: bsv
+  package: Pit
+  module: mkPit
+  config_type: PitCfg
+  interface: PitIfc
+  ctrl: regs
+  pins:
+  - name: pins
+    type: PitPins
+    targs:
+    - channels
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1

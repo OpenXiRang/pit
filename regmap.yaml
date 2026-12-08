@@ -1,0 +1,45 @@
+ip: pit
+contract: { aw: 8, dw: 32 }
+base: 0x00000040
+size: 0x100
+params: [channels]
+regs:
+  - name: ch_data
+    offset: 0x00
+    array: { count: channels, stride: 4 }
+    desc: Channel reload value write port (writes LSB or 16-bit word)
+    fields: [{ name: val, bits: "15:0", sw: w, hw: na, reset: 0 }]
+  - name: ctrl
+    offset: 0x10
+    desc: 8254 control word ({sc[7:6], rw_mode[5:4], mode[3:1], bcd[0]})
+    fields: [{ name: val, bits: "7:0", sw: w, hw: na, reset: 0 }]
+  - name: ch_cnt
+    offset: 0x20
+    array: { count: channels, stride: 4 }
+    desc: Current or latched channel count readback
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: speaker
+    offset: 0x18
+    desc: Speaker gate enable (bit0 ch2 gate, bit1 speaker data enable)
+    feature: speaker
+    fields: [{ name: val, bits: "1:0", sw: rw, hw: r, reset: 0 }]
+  - name: gate
+    offset: 0x1C
+    desc: Channel gate mask
+    fields: [{ name: val, bits: "3:0", sw: rw, hw: r, reset: 15 }]
+  - name: irq_clr
+    offset: 0x34
+    desc: Clear latched channel 0 IRQ
+    fields: [{ name: val, width: 32, sw: w, hw: na, reset: 0 }]
+  - name: arch_id
+    offset: 0xF4
+    desc: Architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cap
+    offset: 0xF8
+    desc: Hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: version
+    offset: 0xFC
+    desc: IP version identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
